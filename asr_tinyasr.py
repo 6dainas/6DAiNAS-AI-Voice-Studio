@@ -21,7 +21,8 @@ def main():
     from tinyasr import Model
     model=Model(model_path,vad=vad,offline=True)
     result=model.transcribe(audio,language=a.language)
-    words=[{"start":float(w.start),"end":float(w.end),"text":w.text} for w in result.words]
+    words=[{"start":float(w.start),"end":float(w.end),"text":w.text,"join":bool(w.join)} for w in result.words]
+    if not words: p.exit(1,"No speech recognized. Check the audio, language and model file.\n")
     cues(words,duration(audio))
     with out.open("x",encoding="utf-8") as f: json.dump(words,f,ensure_ascii=False,indent=2)
     print(out)

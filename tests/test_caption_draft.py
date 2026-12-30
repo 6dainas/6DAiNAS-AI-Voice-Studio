@@ -15,3 +15,7 @@ class Captions(unittest.TestCase):
         items=cues([{"start":0,"end":0.5,"text":"<b>"},{"start":2,"end":3,"text":"next"}],4)
         self.assertEqual(len(items),2)
         self.assertIn("&lt;b&gt;",serialize(items))
+    def test_joined_fragments_stay_one_word(self):
+        items=cues([{"start":0,"end":0.5,"text":"voice","join":False},{"start":0.5,"end":0.9,"text":"over","join":True},
+                    {"start":1,"end":1.4,"text":"studio","join":False}],2)
+        self.assertEqual(items,[(0,1400,"voiceover studio")])

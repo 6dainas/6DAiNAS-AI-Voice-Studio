@@ -7,10 +7,21 @@ from pathlib import Path
 import tempfile
 from studio import existing, duration
 
+def merge_joined(words):
+    """Attach recognizer fragments marked join=True to the preceding word."""
+    merged=[]
+    for w in words:
+        if w.get("join") and merged:
+            last=merged[-1]
+            if float(w["start"])<float(last["end"])-0.05: raise ValueError("Overlapping or unordered timestamps")
+            merged[-1]={**last,"end":w["end"],"text":str(last["text"])+str(w["text"])}
+        else: merged.append(dict(w))
+    return merged
+
 def cues(words, seconds, max_chars=42, max_seconds=4.5):
     if not math.isfinite(seconds) or seconds<=0: raise ValueError("Invalid duration")
     groups=[]; group=[]; previous_end=0
-    for w in words:
+    for w in merge_joined(words):
         start,end=float(w["start"]),float(w["end"])
         text=" ".join(str(w["text"]).split())
         if not text or not math.isfinite(start) or not math.isfinite(end) or start<0 or end<=start or end>seconds+0.05:
