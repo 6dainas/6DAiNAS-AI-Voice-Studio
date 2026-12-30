@@ -21,6 +21,19 @@
 - tinyasr pins its recognizers to upstream commit `b96f6cd1c8d98f86b74098f58cad70a89b64b7c6`: `en-es-it-pt` (`7f2dcfcf16abd076769291aff538afa48ae08697c1ec69b90c7b9896f28b2e20`), `ta-te-kn-ml` (`650a602c38c3472f0edc7aed79419fa059dc1b8887dc2e49e2333503add04853`) and `silero_vad` (`4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13`). Its notice says the recognizers are GPL-3.0-or-later.
 - This is an interface and version check, not a security audit or legal clearance.
 
+## Model revisions looked up on 2026-12-30
+
+| Model | Revision | Main weight SHA-256 | Declared license |
+|---|---|---|---|
+| [IndicF5](https://huggingface.co/ai4bharat/IndicF5) | `fb652a96e508091045890dae5bb99fe511facbcf` | `ba7f3671180fb7784e24bd1dafc96e729a38ce02e7f6d3877cdef32525a1865c` | MIT, gated: accept terms and sign in |
+| [Qwen3-TTS 0.6B Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base) | `5d83992436eae1d760afd27aff78a71d676296fc` | `180b3b10eb1c9f1b4db7806d5475bae3071c0243c299d49926bab1da3b6946f6` | Apache-2.0 |
+| [Qwen3-TTS 1.7B Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) | `fd4b254389122332181a7c3db7f27e918eec64e3` | `38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c` | Apache-2.0 |
+| [Maya 2 Native](https://huggingface.co/maya-research/maya2-native) | `87a83efdd6551e038246b6b37836a6264713eec3` | shard 1 `a6f3488abb925ec758a3e6908ffa105f4b2db93662e1471be6819111196c7f8c`, shard 2 `5e3bfab00767a3035a93f527c6021e7ab01988d63ddf137ccbf1edb13e4d75d2` | Apache-2.0; its Mimi codec is CC-BY-4.0 |
+
+These are versions to review, not approved versions. The model code was not audited.
+
+The Maya card could be read this time. It lists Tamil and English, voice cloning with a 3 to 10 second reference, Linux, Python 3.10 to 3.12, NVIDIA CUDA 12.8 and a 12 GB or larger GPU. It reports no cloning benchmark. That makes it a candidate for both languages if the target hardware fits. voice_maya.py now runs offline, so the model, Mimi and ECAPA snapshots must be cached first. Mimi and ECAPA revisions are not pinned yet.
+
 ## Evidence
 - tests/browser.e2e.cjs passed in real Chromium with a fake microphone, and prepare-profile accepted the files it saved.
 - asr_tinyasr.py and caption_draft.py ran with the real English model on robotic espeak-ng speech. One word of 20 was wrong ("review" became "remute"), so the captions need human review.
@@ -28,4 +41,4 @@
 - The adapter dropped TinyASR's `join` marker, which would have put a space inside joined words. This slice fixes it.
 
 ## Still open
-IndicF5 and Qwen3-TTS weights are not pinned and no voice has been synthesized. Real authorized recordings, target hardware and owner review are still needed.
+No model code has been audited and no voice has been synthesized. Real authorized recordings, target hardware and owner review are still needed.
