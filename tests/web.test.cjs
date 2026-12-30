@@ -1,0 +1,10 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
+const ids=["rights","record","stop","file","saveAudio","saveProfile","name","transcript","script","reference","preview","result","clear","recordStatus","language"];
+const nodes=Object.fromEntries(ids.map(x=>[x,{value:"",checked:false,disabled:false,removeAttribute(){},load(){}}]));
+const ctx={document:{getElementById:id=>nodes[id]},window:{addEventListener(){}},navigator:{},URL:{revokeObjectURL(){}},clearTimeout,setTimeout,console};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync("web/app.js","utf8"),ctx);
+assert.equal(nodes.record.disabled,true);assert.equal(nodes.saveProfile.disabled,true);
+nodes.rights.checked=true;nodes.rights.onchange();assert.equal(nodes.record.disabled,false);
+nodes.rights.checked=false;nodes.rights.onchange();assert.equal(nodes.record.disabled,true);
+nodes.clear.onclick();assert.equal(nodes.rights.checked,false);
+console.log("Voice workspace permission gates: passed (mock DOM, no microphone).");
